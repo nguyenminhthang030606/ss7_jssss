@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=\, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="bai3.css">
+    </head>
+
+    <body>
+        <script>
+            let cauThu = [];
+
+            let soLuong = parseInt(prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng?"));
+
+            for (let i = 0; i < soLuong; i++) {
+
+                let ma;
+                let trung;
+
+                do {
+                    trung = false;
+                    ma = prompt("Nhập mã cầu thủ:");
+
+                    for (let j = 0; j < cauThu.length; j++) {
+                        let thongTin = cauThu[j].split("-");
+                        if (thongTin[0] === ma) {
+                            trung = true;
+                            alert("Mã đã tồn tại, nhập lại!");
+                            break;
+                        }
+                    }
+
+                } while (trung);
+
+                let ten;
+                do {
+                    ten = prompt("Nhập tên cầu thủ:");
+                } while (ten === "");
+
+                let luaChon = prompt("Chọn vị trí (1=Thủ môn, 2=Hậu vệ, 3=Tiền vệ, 4=Tiền đạo):");
+
+                let viTri = "";
+                if (luaChon === "1") viTri = "Thủ môn";
+                else if (luaChon === "2") viTri = "Hậu vệ";
+                else if (luaChon === "3") viTri = "Tiền vệ";
+                else if (luaChon === "4") viTri = "Tiền đạo";
+
+                let chuoi = ma + "-" + ten + "-" + viTri;
+                cauThu.push(chuoi);
+            }
+
+            function printTeamRoster() {
+                console.log("===== DANH SÁCH ĐỘI BÓNG =====");
+                for (let i = 0; i < cauThu.length; i++) {
+                    let thongTin = cauThu[i].split("-");
+                    console.log(
+                        (i + 1) + ". Mã: " + thongTin[0] +
+                        " | Tên: " + thongTin[1] +
+                        " | Vị trí: " + thongTin[2]
+                    );
+                }
+            }
+
+            function pushPlayer(ma, ten, viTri) {
+
+                for (let i = 0; i < cauThu.length; i++) {
+                    let thongTin = cauThu[i].split("-");
+                    if (thongTin[0] === ma) {
+                        console.log("Mã đã tồn tại");
+                        return;
+                    }
+                }
+
+                let chuoi = ma + "-" + ten + "-" + viTri;
+                cauThu.push(chuoi);
+            }
+
+            printTeamRoster();
+        </script>
+
+    </body>
+
+</html>

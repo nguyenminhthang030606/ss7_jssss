@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bai2.css">
+</head>
+<body>
+    <script>
+        let danhSachMaCauThu = ["P001", "P002", "P003"];
+let danhSachTenCauThu = ["Nguyễn Văn A", "Trần Văn B", "Lê Văn C"];
+let danhSachSoAo = [10, 7, 9];
+
+function inDanhSachDoiBong() {
+    console.log("\nDanh sách đội bóng:");
+    for (let i = 0; i < danhSachMaCauThu.length; i++) {
+        console.log(
+            `${i + 1}. ${danhSachMaCauThu[i]} - ${danhSachTenCauThu[i]} - Số áo: ${danhSachSoAo[i]}`
+        );
+    }
+}
+
+function capNhatTenVaSoAo(maCauThu, tenMoi, soAoMoi) {
+    for (let i = 0; i < danhSachMaCauThu.length; i++) {
+        if (danhSachMaCauThu[i] === maCauThu) {
+            danhSachTenCauThu[i] = tenMoi;
+            danhSachSoAo[i] = soAoMoi;
+            return true;
+        }
+    }
+    return false;
+}
+
+inDanhSachDoiBong();
+
+let maCanCapNhat = prompt("Nhập mã cầu thủ muốn cập nhật (ví dụ: P001):");
+
+let tonTai = false;
+
+for (let i = 0; i < danhSachMaCauThu.length; i++) {
+    if (danhSachMaCauThu[i] === maCanCapNhat) {
+        tonTai = true;
+        break;
+    }
+}
+
+if (tonTai) {
+    let tenMoi = prompt("Nhập tên mới cho cầu thủ:");
+
+    let soAoMoi;
+    do {
+        soAoMoi = parseInt(prompt("Nhập số áo mới (1–99):"));
+    } while (isNaN(soAoMoi) || soAoMoi < 1 || soAoMoi > 99);
+
+    let ketQua = capNhatTenVaSoAo(
+        maCanCapNhat,
+        tenMoi,
+        soAoMoi
+    );
+
+    if (ketQua) {
+        console.log("\nCập nhật thành công!");
+        inDanhSachDoiBong();
+    }
+} else {
+    console.log("Không tìm thấy cầu thủ với mã này!");
+}
+    </script>
+</body>
+</html>

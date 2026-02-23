@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="bai1.css">
+    </head>
+
+    <body>
+        <script>
+            let danhSachMaCauThu = [];
+            let danhSachViTri = [];
+            let cacViTri = ["Thủ môn", "Hậu vệ", "Tiền vệ", "Tiền đạo"];
+
+            function nhapSoNguyenDuong(thongBao) {
+                let so;
+                do {
+                    so = parseInt(prompt(thongBao));
+                } while (isNaN(so) || so <= 0);
+                return so;
+            }
+
+            function kiemTraMaDuyNhat(ma) {
+                for (let i = 0; i < danhSachMaCauThu.length; i++) {
+                    if (danhSachMaCauThu[i] === ma) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function nhapCauThu(thuTu) {
+                console.log(`Nhập cầu thủ ${thuTu + 1}:`);
+
+                let maCauThu;
+                do {
+                    maCauThu = prompt("Mã cầu thủ:");
+                    if (!kiemTraMaDuyNhat(maCauThu)) {
+                        alert("Mã cầu thủ đã tồn tại! Nhập lại.");
+                    }
+                } while (!kiemTraMaDuyNhat(maCauThu));
+
+                let luaChonViTri;
+                do {
+                    luaChonViTri = parseInt(prompt(
+                        "Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):"
+                    ));
+                } while (isNaN(luaChonViTri) || luaChonViTri < 1 || luaChonViTri > 4);
+
+                danhSachMaCauThu.push(maCauThu);
+                danhSachViTri.push(cacViTri[luaChonViTri - 1]);
+            }
+
+            function inDanhSachDoiBong() {
+                console.log(`\nĐội bóng hiện tại (${danhSachMaCauThu.length} cầu thủ):`);
+                for (let i = 0; i < danhSachMaCauThu.length; i++) {
+                    console.log(`${i + 1}. ${danhSachMaCauThu[i]} - ${danhSachViTri[i]}`);
+                }
+            }
+
+            function timCauThuTheoViTri(tenViTri) {
+                let mangChiSo = [];
+                for (let i = 0; i < danhSachViTri.length; i++) {
+                    if (danhSachViTri[i] === tenViTri) {
+                        mangChiSo.push(i);
+                    }
+                }
+                return mangChiSo;
+            }
+
+            let soLuong = nhapSoNguyenDuong(
+                "Có bao nhiêu cầu thủ cần nhập vào đội bóng?"
+            );
+
+            for (let i = 0; i < soLuong; i++) {
+                nhapCauThu(i);
+            }
+
+            inDanhSachDoiBong();
+
+            let luaChon = nhapSoNguyenDuong(
+                "Nhập vị trí cầu thủ muốn đếm (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):"
+            );
+
+            while (luaChon < 1 || luaChon > 4) {
+                luaChon = nhapSoNguyenDuong("Vui lòng chọn từ 1 đến 4:");
+            }
+
+            let viTriCanTim = cacViTri[luaChon - 1];
+            let ketQua = timCauThuTheoViTri(viTriCanTim);
+
+            console.log(`\nSố cầu thủ ở vị trí ${viTriCanTim}: ${ketQua.length}`);
+            console.log(`Các chỉ số cầu thủ ở vị trí ${viTriCanTim}: ${ketQua.join(", ")}`);
+        </script>
+    </body>
+
+</html>
